@@ -13,12 +13,13 @@ print("""Hello What can I help you with!
 
 
 def student_info():
+    """Collects student details"""
     student_details = []
     for badge in ["Full-Name", "Email", "Level", "Programme", "Faculty", "Department"]:
-        details = input(f"Enter student's {badge}: ")
+        details = input(f"Enter student's {badge}: ").strip()
         while len(details) == 0:
             print(f"Student {badge} cannot be empty!")
-            details = input(f"Enter student's {badge}: ")
+            details = input(f"Enter student's {badge}: ").strip()
         student_details.append(details)
     student_name = student_details[0].title()
     email = student_details[1]
@@ -30,6 +31,7 @@ def student_info():
 
 
 def view_student_info(student_id):
+    """Displays student information"""
     keep_viewing = True
     while keep_viewing:
         print("""===== VIEW STUDENT INFORMATION =====
@@ -65,6 +67,7 @@ def view_student_info(student_id):
 
 
 def update_student_info(student_id):
+    """Updates student information"""
     keep_updating = True
     while keep_updating:
         print("""!!Note you can only change the following information.
@@ -114,6 +117,7 @@ def update_student_info(student_id):
 
 
 def find_or_update_student_info(student_id):
+    """Provides student management options"""
     ask = True
     while ask:
         print("""
@@ -135,6 +139,7 @@ def find_or_update_student_info(student_id):
 
 # Start
 def student_recorder():
+    """Registers students"""
     student_id = input("Enter student ID: ").strip()
     if len(student_id) == 0:
         print("Please enter a valid ID!")
@@ -156,6 +161,7 @@ def student_recorder():
 
 
 def find_student():
+    """Finds a student by ID"""
     student_id = input("Enter student ID: ").strip()
     if len(student_id) == 0:
         print("Please enter a valid ID.")

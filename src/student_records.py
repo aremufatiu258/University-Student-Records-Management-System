@@ -43,7 +43,7 @@ def view_student_info(student_id):
         6. Department
         7. All Student Information
         8. Exit Viewing Page""")
-        choice = input("Enter choice(1, 2, 3, ...): ")
+        choice = input("Enter choice(1, 2, 3, ...): ").strip()
         menu_options = {
             "1": "name",
             "2": "email",
@@ -79,7 +79,7 @@ def update_student_info(student_id):
         5. Faculty
         6. Department
         7. Exit Updating Page""")
-        choice = input("Enter choice(1, 2, 3, ...): ")
+        choice = input("Enter choice(1, 2, 3, ...): ").strip()
         menu_options = {
             "1": "name",
             "2": "email",
@@ -125,7 +125,7 @@ def find_or_update_student_info(student_id):
         1. View Student Information
         2. Update Student Information
         3. Exit Student Management Page""")
-        choice = input("Enter your choice: ")
+        choice = input("Enter your choice: ").strip()
         if choice == "1":
             view_student_info(student_id)
         elif choice == "2":
@@ -173,10 +173,30 @@ def find_student():
         print("This ID does not exist!")
 
 
+def main_menu():
+    while True:
+        print("""
+        ===== UNIVERSITY STUDENT RECORDS MANAGEMENT SYSTEM =====
+        1. Register New Student
+        2. Find / Manage Existing Student
+        3. Exit
+        """)
+
+        choice = input("Enter your choice: ").strip()
+        if choice == "1":
+            student_recorder()
+        elif choice == "2":
+            find_student()
+        elif choice == "3":
+            print("Thank you for using the system!")
+            break
+        else:
+            print("Invalid choice! Please try again.")
+
+
 # def course_registered()
 # def student_results()
-student_recorder()
-find_student()
+main_menu()
 
 
 # print("Student found, enter which information to retreive.")

@@ -1,5 +1,5 @@
-from pprint import pprint
 """Student Academic Records Management"""
+from pprint import pprint
 central_student_records = {}
 print("""Hello What can I help you with!
 """)
@@ -174,6 +174,7 @@ def find_student():
 
 
 def main_menu():
+    """Displays the main menu and handles the user's choices."""
     while True:
         print("""===== UNIVERSITY STUDENT RECORDS MANAGEMENT SYSTEM =====
         1. Register New Student

@@ -157,7 +157,7 @@ def student_recorder():
         }
         central_student_records[student_id] = student_record
         print(
-            f"Student registered successfully✨\n ID: {student_id}\nName: {name}")
+            f"Student registered successfully✨\nID: {student_id}\nName: {name}")
 
 
 def find_student():
@@ -166,7 +166,7 @@ def find_student():
     if len(student_id) == 0:
         print("Please enter a valid ID.")
     elif student_id in central_student_records:
-        print("Finding...")
+        print("Finding...\nStudent founded successfully!")
         find_or_update_student_info(student_id)
         # pprint(find_or_update)
     else:
@@ -175,12 +175,10 @@ def find_student():
 
 def main_menu():
     while True:
-        print("""
-        ===== UNIVERSITY STUDENT RECORDS MANAGEMENT SYSTEM =====
+        print("""===== UNIVERSITY STUDENT RECORDS MANAGEMENT SYSTEM =====
         1. Register New Student
         2. Find / Manage Existing Student
-        3. Exit
-        """)
+        3. Exit""")
 
         choice = input("Enter your choice: ").strip()
         if choice == "1":

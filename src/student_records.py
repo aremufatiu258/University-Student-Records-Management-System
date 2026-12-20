@@ -1,6 +1,9 @@
 """Student Academic Records Management"""
 from pprint import pprint
 central_student_records = {}
+
+available_courses = {}
+course_registered = {}
 print("""Hello What can I help you with!
 """)
 
@@ -13,28 +16,28 @@ print("""Hello What can I help you with!
 
 
 def student_info():
-    """Collects student details"""
-    student_details = []
-    for badge in ["Full-Name", "Email", "Level", "Programme", "Faculty", "Department"]:
-        details = input(f"Enter student's {badge}: ").strip()
-        while len(details) == 0:
-            print(f"Student {badge} cannot be empty!")
-            details = input(f"Enter student's {badge}: ").strip()
-        student_details.append(details)
-    student_name = student_details[0].title()
-    email = student_details[1]
-    level = student_details[2]
-    programme_of_study = student_details[3]
-    faculty = student_details[4].title()
-    department = student_details[5].title()
-    return student_name, email, level, programme_of_study, faculty, department
+  """Collects student details"""
+  student_details = []
+  for badge in ["Full-Name", "Email", "Level", "Programme", "Faculty", "Department"]:
+    details = input(f"Enter student's {badge}: ").strip()
+    while len(details) == 0:
+      print(f"Student {badge} cannot be empty!")
+      details = input(f"Enter student's {badge}: ").strip()
+    student_details.append(details)
+  student_name = student_details[0].title()
+  email = student_details[1]
+  level = student_details[2]
+  programme_of_study = student_details[3]
+  faculty = student_details[4].title()
+  department = student_details[5].title()
+  return student_name, email, level, programme_of_study, faculty, department
 
 
 def view_student_info(student_id):
-    """Displays student information"""
-    keep_viewing = True
-    while keep_viewing:
-        print("""===== VIEW STUDENT INFORMATION =====
+  """Displays student information"""
+  keep_viewing = True
+  while keep_viewing:
+    print("""===== VIEW STUDENT INFORMATION =====
         1. Student Name
         2. Email Address
         3. Level
@@ -43,34 +46,42 @@ def view_student_info(student_id):
         6. Department
         7. All Student Information
         8. Exit Viewing Page""")
-        choice = input("Enter choice(1, 2, 3, ...): ").strip()
-        menu_options = {
-            "1": "name",
-            "2": "email",
-            "3": "level",
-            "4": "programme",
-            "5": "faculty",
-            "6": "department",
-            "7": "all",
-            "8": "exit"
-        }
-        selected_field = menu_options.get(choice)
-        if selected_field == "all":
-            pprint(central_student_records[student_id])
-        elif selected_field is None:
-            print("Sorry, you just entered an invalid choice.")
-        elif selected_field == "exit":
-            keep_viewing = False
-        else:
-            print(central_student_records[student_id][selected_field])
-    # return selected_field
+    choice = input("Enter choice(1, 2, 3, ...): ").strip()
+    menu_options = {
+        "1": "name",
+        "2": "email",
+        "3": "level",
+        "4": "programme",
+        "5": "faculty",
+        "6": "department",
+        "7": "all",
+        "8": "exit"
+    }
+    selected_field = menu_options.get(choice)
+    if selected_field == "all":
+      pprint(central_student_records[student_id])
+    elif selected_field is None:
+      print("Sorry, you just entered an invalid choice.")
+    elif selected_field == "exit":
+      keep_viewing = False
+    else:
+      print(central_student_records[student_id][selected_field])
+
+
+def view_registered_courses():
+  """Displays a student's registered courses"""
+  student_id = input("Enter student ID: ").strip()
+
+
+def remove_registered_course():
+  """Removes a course after confirmation"""
 
 
 def update_student_info(student_id):
-    """Updates student information"""
-    keep_updating = True
-    while keep_updating:
-        print("""!!Note you can only change the following information.
+  """Updates student information"""
+  keep_updating = True
+  while keep_updating:
+    print("""!!Note you can only change the following information.
         ===== UPDATE STUDENT INFORMATION =====
         1. Student Name
         2. Email Address
@@ -79,118 +90,177 @@ def update_student_info(student_id):
         5. Faculty
         6. Department
         7. Exit Updating Page""")
-        choice = input("Enter choice(1, 2, 3, ...): ").strip()
-        menu_options = {
-            "1": "name",
-            "2": "email",
-            "3": "level",
-            "4": "programme",
-            "5": "faculty",
-            "6": "department",
-            "7": "exit"
-        }
-        selected_option = menu_options.get(choice)
-        if selected_option is None:
-            print("Sorry, looks like you have entered an invalid choice!")
-        elif selected_option == "exit":
-            keep_updating = False
+    choice = input("Enter choice(1, 2, 3, ...): ").strip()
+    menu_options = {
+        "1": "name",
+        "2": "email",
+        "3": "level",
+        "4": "programme",
+        "5": "faculty",
+        "6": "department",
+        "7": "exit"
+    }
+    selected_option = menu_options.get(choice)
+    if selected_option is None:
+      print("Sorry, looks like you have entered an invalid choice!")
+    elif selected_option == "exit":
+      keep_updating = False
+    else:
+      prev_info = central_student_records[student_id][selected_option]
+      updated_info = input(f"Enter new {selected_option}: ").strip()
+      if len(updated_info) == 0:
+        print("New information cannot be empty!")
+      else:
+        if updated_info == prev_info:
+          print("You just entered the same information!")
         else:
-            prev_info = central_student_records[student_id][selected_option]
-            updated_info = input(f"Enter new {selected_option}: ").strip()
-            if len(updated_info) == 0:
-                print("New information cannot be empty!")
-            else:
-                if updated_info == prev_info:
-                    print("You just entered the same information!")
-                else:
-                    confirm_update = input(
-                        "Do you want to save this change (Y/N)? ").lower().strip()
-                    if confirm_update == "y":
-                        print(
-                            f"Current {selected_option}: {prev_info}\nNew {selected_option}: {updated_info}")
-                        central_student_records[student_id][selected_option] = updated_info
-                        print("Info updated successfully!✨")
-                    elif confirm_update == "n":
-                        print(f"{selected_option} remains unchanged!")
-                    else:
-                        print("Invalid response! Please enter Y or N.")
+          confirm_update = input(
+              "Do you want to save this change (Y/N)? ").lower().strip()
+          if confirm_update == "y":
+            print(
+                f"Current {selected_option}: {prev_info},\nNew {selected_option}: {updated_info}")
+            central_student_records[student_id][selected_option] = updated_info
+            print("Info updated successfully!✨")
+          elif confirm_update == "n":
+            print(f"{selected_option} remains unchanged!")
+          else:
+            print("Invalid response! Please enter Y or N.")
 
 
 def find_or_update_student_info(student_id):
-    """Provides student management options"""
-    ask = True
-    while ask:
-        print("""
+  """Provides student management options"""
+  ask = True
+  while ask:
+    print("""
         ===== STUDENT MANAGEMENT =====
         1. View Student Information
         2. Update Student Information
         3. Exit Student Management Page""")
-        choice = input("Enter your choice: ").strip()
-        if choice == "1":
-            view_student_info(student_id)
-        elif choice == "2":
-            update_student_info(student_id)
-        elif choice == "3":
-            ask = False
-            print("Returns to the main(starting) menu")
-        else:
-            print("Sorry you have entered and invalid option.")
-
-
-# Start
-def student_recorder():
-    """Registers students"""
-    student_id = input("Enter student ID: ").strip()
-    if len(student_id) == 0:
-        print("Please enter a valid ID!")
-    elif student_id in central_student_records:
-        print("The student ID already exists!")
+    choice = input("Enter your choice: ").strip()
+    if choice == "1":
+      view_student_info(student_id)
+    elif choice == "2":
+      update_student_info(student_id)
+    elif choice == "3":
+      ask = False
     else:
-        name, email, level, programme, faculty, department = student_info()
-        student_record = {
-            "name": name,
-            "email": email,
-            "level": level,
-            "programme": programme,
-            "faculty": faculty,
-            "department": department
-        }
-        central_student_records[student_id] = student_record
-        print(
-            f"Student registered successfully✨\nID: {student_id}\nName: {name}")
+      print("Sorry you have entered and invalid option.")
+
+##################
+# Start
+
+
+def student_recorder():
+  """Registers students"""
+  student_id = input("Enter student ID: ").strip()
+  if len(student_id) == 0:
+    print("Please enter a valid ID!")
+  elif student_id in central_student_records:
+    print("The student ID already exists!")
+  else:
+    name, email, level, programme, faculty, department = student_info()
+    student_record = {
+        "name": name,
+        "email": email,
+        "level": level,
+        "programme": programme,
+        "faculty": faculty,
+        "department": department
+    }
+    central_student_records[student_id] = student_record
+    print(
+        f"Student registered successfully✨\nID: {student_id}\nName: {name}")
+
+
+def course_registration():
+  """Registers a course for an existing student"""
+  student_id = input("Enter student ID: ").strip()
 
 
 def find_student():
-    """Finds a student by ID"""
-    student_id = input("Enter student ID: ").strip()
-    if len(student_id) == 0:
-        print("Please enter a valid ID.")
-    elif student_id in central_student_records:
-        print("Finding...\nStudent founded successfully!")
-        find_or_update_student_info(student_id)
-        # pprint(find_or_update)
+  """Finds a student by ID"""
+  student_id = input("Enter student ID: ").strip()
+  if len(student_id) == 0:
+    print("Please enter a valid ID.")
+  elif student_id in central_student_records:
+    print("Finding...\nStudent found successfully!")
+    find_or_update_student_info(student_id)
+  else:
+    print("This ID does not exist!")
+
+
+def course_management():
+  """Validates & Displays the course menu and handles choices"""
+  open_management = False
+  print("""===== COURSE MANAGEMENT ACCESS =====
+  Before entering Course Management,
+  Please provide the Student ID.""")
+
+  retry_count = 0
+  while True:
+    # 1. Request Student ID
+    student_id = input("Enter Student ID: ").strip()
+
+    # 2. Validate Student ID
+    #    - If invalid, offer re-entry or return to main menu.
+    #    - If valid, continue.
+    if student_id in central_student_records:
+      open_management = True
+      break
     else:
-        print("This ID does not exist!")
+      print("Please re-enter or return to main menu!")
+      retry_count += 1
+      # student_id = input("Enter Student ID: ").strip()
+
+  # 3. Display Course Management menu
+  while open_management:
+    # 4. Handle administrator's choices
+    print("""===== COURSE MANAGEMENT =====
+    Student ID: 
+    1. Register a Course
+    2. View Registered Courses
+    3. Remove a Registered Course
+    4. Return to Main Menu""")
+    choice = input("Enter choice(1, 2, 3, ...): ").strip()
+    if choice == "1":
+      course_registration()
+    elif choice == "2":
+      view_registered_courses()
+    elif choice == "3":
+      remove_registered_course()
+    elif choice == "4":
+      break
+    else:
+      print("Error message")
 
 
-def main_menu():
-    """Displays the main menu and handles the user's choices."""
-    while True:
-        print("""===== UNIVERSITY STUDENT RECORDS MANAGEMENT SYSTEM =====
+def main_menu():  # Course Management
+  """Displays the main menu and handles the user's choices."""
+  while True:
+    print("""===== UNIVERSITY STUDENT RECORDS MANAGEMENT SYSTEM =====
         1. Register New Student
         2. Find / Manage Existing Student
-        3. Exit""")
+        3. Course Management
+        4. Exit""")
 
-        choice = input("Enter your choice: ").strip()
-        if choice == "1":
-            student_recorder()
-        elif choice == "2":
-            find_student()
-        elif choice == "3":
-            print("Thank you for using the system!")
-            break
-        else:
-            print("Invalid choice! Please try again.")
+    choice = input("Enter your choice: ").strip()
+    if choice == "1":
+      student_recorder()
+    elif choice == "2":
+      find_student()
+    elif choice == "3":
+      course_management()
+      break
+    elif choice == "4":
+      print("Thank you for using the system!")
+    else:
+      print("Invalid choice! Please try again.")
+
+# The system needs to:
+# - Register courses for an existing student.
+# - Display the courses a student has registered.
+# - Prevent the same student from registering for a course twice.
+# - Eventually allow course removal where appropriate.
 
 
 # def course_registered()

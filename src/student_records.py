@@ -188,11 +188,25 @@ def course_registration(student_id):
   while True:
     # Register the course
     course_code = input("Enter student's course code: ").strip().upper()
+
     if course_code in available_courses:
       # validate course
       if course_code not in course_registered[student_id]:
         course_registered[student_id].append(course_code)
         print(f"{course_code} registered successfully!")
+
+        while True:
+          # Ask whether to register another course
+          register_another = input(
+              "Register another course? (y/n): "
+          ).lower().strip()
+
+          if register_another == "y":
+            break
+          elif register_another == "n":
+            return
+          else:
+            print("Invalid response! Enter y or n.")
       else:
         print("Duplicate course code!")
         print(f"{course_code} has already been registered by this student.")
@@ -201,14 +215,6 @@ def course_registration(student_id):
       print("Available Courses:\n")
       for code, details in available_courses.items():
         print(f"{code} - {details['title']}")
-    register_another = input(
-        "Register another course? (y/n): ").lower().strip()
-    if register_another == "y":
-      pass
-    elif register_another == "n":
-      break
-    else:
-      print("Invalid response!")
 
 
 def find_student():
@@ -298,6 +304,7 @@ def main_menu():  # Course Management
 # def course_registered()
 # def student_results()
 main_menu()
+print(course_registered)
 
 
 # print("Student found, enter which information to retreive.")

@@ -2,7 +2,18 @@
 from pprint import pprint
 central_student_records = {}
 
-available_courses = {}
+available_courses = {
+    "CHM101": {"title": "General Chemistry I", "units": 2},
+    "CHM107": {"title": "Chemistry Practical I", "units": 1},
+    "CSC111": {"title": "Introduction to Computer Science", "units": 2},
+    "GNS111": {"title": "Use of English", "units": 2},
+    "MAT101": {"title": "Elementary Mathematics I", "units": 3},
+    "MAT161": {"title": "Descriptive Statistics", "units": 2},
+    "MAT163": {"title": "Probability I", "units": 2},
+    "PHY101": {"title": "General Physics I", "units": 3},
+    "PHY103": {"title": "General Physics III", "units": 2},
+    "PHY107": {"title": "General Physics Practical I", "units": 1}
+}
 course_registered = {}
 print("""Hello What can I help you with!
 """)
@@ -70,7 +81,6 @@ def view_student_info(student_id):
 
 def view_registered_courses(student_id):
   """Displays a student's registered courses"""
-  student_id = input("Enter student ID: ").strip()
 
 
 def remove_registered_course(student_id):
@@ -146,10 +156,8 @@ def find_or_update_student_info(student_id):
     else:
       print("Sorry you have entered and invalid option.")
 
-##################
+
 # Start
-
-
 def student_recorder():
   """Registers students"""
   student_id = input("Enter student ID: ").strip()
@@ -174,7 +182,33 @@ def student_recorder():
 
 def course_registration(student_id):
   """Registers a course for an existing student"""
-  student_id = input("Enter student ID: ").strip()
+  if student_id not in course_registered:
+    course_registered[student_id] = []
+
+  while True:
+    # Register the course
+    course_code = input("Enter student's course code: ").strip().upper()
+    if course_code in available_courses:
+      # validate course
+      if course_code not in course_registered[student_id]:
+        course_registered[student_id].append(course_code)
+        print(f"{course_code} registered successfully!")
+      else:
+        print("Duplicate course code!")
+        print(f"{course_code} has already been registered by this student.")
+    else:
+      print("Invalid course code. Please try again.")
+      print("Available Courses:\n")
+      for code, details in available_courses.items():
+        print(f"{code} - {details['title']}")
+    register_another = input(
+        "Register another course? (y/n): ").lower().strip()
+    if register_another == "y":
+      pass
+    elif register_another == "n":
+      break
+    else:
+      print("Invalid response!")
 
 
 def find_student():

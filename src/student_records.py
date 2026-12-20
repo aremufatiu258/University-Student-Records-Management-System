@@ -68,12 +68,12 @@ def view_student_info(student_id):
       print(central_student_records[student_id][selected_field])
 
 
-def view_registered_courses():
+def view_registered_courses(student_id):
   """Displays a student's registered courses"""
   student_id = input("Enter student ID: ").strip()
 
 
-def remove_registered_course():
+def remove_registered_course(student_id):
   """Removes a course after confirmation"""
 
 
@@ -172,7 +172,7 @@ def student_recorder():
         f"Student registered successfully✨\nID: {student_id}\nName: {name}")
 
 
-def course_registration():
+def course_registration(student_id):
   """Registers a course for an existing student"""
   student_id = input("Enter student ID: ").strip()
 
@@ -201,33 +201,31 @@ def course_management():
     # 1. Request Student ID
     student_id = input("Enter Student ID: ").strip()
 
-    # 2. Validate Student ID
-    #    - If invalid, offer re-entry or return to main menu.
-    #    - If valid, continue.
     if student_id in central_student_records:
       open_management = True
       break
     else:
-      print("Please re-enter or return to main menu!")
       retry_count += 1
-      # student_id = input("Enter Student ID: ").strip()
+      if retry_count >= 3:
+        print("Maximum attempts reached. Returning to main menu...")
+        break
+      print("Please re-enter id or check if the id exist!")
 
-  # 3. Display Course Management menu
+  # 2. Display Course Management menu
   while open_management:
-    # 4. Handle administrator's choices
-    print("""===== COURSE MANAGEMENT =====
-    Student ID: 
+    print(f"""===== COURSE MANAGEMENT =====
+    Student ID: {student_id}
     1. Register a Course
     2. View Registered Courses
     3. Remove a Registered Course
     4. Return to Main Menu""")
     choice = input("Enter choice(1, 2, 3, ...): ").strip()
     if choice == "1":
-      course_registration()
+      course_registration(student_id)
     elif choice == "2":
-      view_registered_courses()
+      view_registered_courses(student_id)
     elif choice == "3":
-      remove_registered_course()
+      remove_registered_course(student_id)
     elif choice == "4":
       break
     else:
@@ -250,9 +248,9 @@ def main_menu():  # Course Management
       find_student()
     elif choice == "3":
       course_management()
-      break
     elif choice == "4":
       print("Thank you for using the system!")
+      break
     else:
       print("Invalid choice! Please try again.")
 

@@ -15,8 +15,6 @@ available_courses = {
     "PHY107": {"title": "General Physics Practical I", "units": 1}
 }
 course_registered = {}
-print("""Hello What can I help you with!
-""")
 
 # def get_non_empty_input(prompt):
 #     user_input = input(prompt).strip()
@@ -81,6 +79,13 @@ def view_student_info(student_id):
 
 def view_registered_courses(student_id):
   """Displays a student's registered courses"""
+  if student_id not in course_registered:
+    print("This student has not registered any courses.")
+    return
+  student_courses = course_registered.get(student_id) # Returns array
+  for codes in student_courses:
+    view_courses = available_courses.get(codes) # Returns object
+  
 
 
 def remove_registered_course(student_id):

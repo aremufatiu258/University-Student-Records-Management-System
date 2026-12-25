@@ -98,7 +98,31 @@ def view_registered_courses(student_id):
 
 def remove_registered_course(student_id):
   """Removes a course after confirmation"""
-
+  student_registered_courses = course_registered.get(student_id)
+  attempt = 3
+  if student_id not in course_registered or not student_registered_courses:
+    print("This student has not registered any courses.")
+    return
+  course_selected = input("Enter course code to remove: ").strip().upper()
+  if course_selected not in student_registered_courses:
+    attempt -= 1
+    print("Registered Courses:")
+    for index, value in enumerate(student_registered_courses, start=1):
+      print(f"{index}. {value}")
+    print(f"{course_selected} is not registered by this student.\nPlease select from the registered courses.")
+    print(f"Attempt remaining: {attempt}")
+    course_selected = input("Enter course code to remove: ").strip().upper()
+    if attempt <= 0:
+      return
+  else:
+    print(f"You selected: {course_selected}")
+    delete_confirmation = input(f"Are you sure you want to remove {course_selected}? (y/n): ").strip().lower()
+    if delete_confirmation == "y":
+      course_registered[student_id].remove(course_selected)
+    elif delete_confirmation == "n":
+      return
+    else:
+      print("Invalid response! Enter y or n.")
 
 def update_student_info(student_id):
   """Updates student information"""
@@ -212,7 +236,7 @@ def course_registration(student_id):
           # Ask whether to register another course
           register_another = input(
               "Register another course? (y/n): "
-          ).lower().strip()
+          ).strip().lower()
 
           if register_another == "y":
             break

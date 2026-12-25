@@ -79,13 +79,21 @@ def view_student_info(student_id):
 
 def view_registered_courses(student_id):
   """Displays a student's registered courses"""
-  if student_id not in course_registered:
+  student_courses = course_registered.get(student_id)  # Returns a list
+  if student_id not in course_registered or not student_courses:
     print("This student has not registered any courses.")
     return
-  student_courses = course_registered.get(student_id) # Returns array
+  number_of_courses = 0
+  total_units = 0
   for codes in student_courses:
-    view_courses = available_courses.get(codes) # Returns object
-  
+    view_courses = available_courses.get(codes)  # Returns a dictionary
+    number_of_courses += 1
+    total_units += view_courses["units"]
+    print(f"{codes}: ")
+    for items, details in view_courses.items():
+      print(f"{items}: {details}")
+  print(f"\nTotal registered courses: {number_of_courses}")
+  print(f"Total registered credit units: {total_units}")
 
 
 def remove_registered_course(student_id):
@@ -254,7 +262,7 @@ def course_management():
       if retry_count >= 3:
         print("Maximum attempts reached. Returning to main menu...")
         break
-      print("Please re-enter id or check if the id exist!")
+      print("Student ID not found. Please check the ID and try again.")
 
   # 2. Display Course Management menu
   while open_management:
@@ -274,7 +282,7 @@ def course_management():
     elif choice == "4":
       break
     else:
-      print("Error message")
+      print("No option selected. Please enter a number from 1 to 4.")
 
 
 def main_menu():  # Course Management
@@ -298,12 +306,6 @@ def main_menu():  # Course Management
       break
     else:
       print("Invalid choice! Please try again.")
-
-# The system needs to:
-# - Register courses for an existing student.
-# - Display the courses a student has registered.
-# - Prevent the same student from registering for a course twice.
-# - Eventually allow course removal where appropriate.
 
 
 # def course_registered()

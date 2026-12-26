@@ -16,29 +16,24 @@ available_courses = {
 }
 course_registered = {}
 
-# def get_non_empty_input(prompt):
-#     user_input = input(prompt).strip()
-#     while len(user_input) == 0:
-#         print("This field cannot be empty!")
-#         user_input = input(prompt).strip()
-#     return user_input
+
+def get_non_empty_input(prompt):
+  """To get a non empty input for student registeration"""
+  user_input = input(prompt).strip()
+  while not user_input:
+    print("This field cannot be empty!")
+    user_input = input(prompt).strip()
+  return user_input
 
 
 def student_info():
   """Collects student details"""
-  student_details = []
-  for badge in ["Full-Name", "Email", "Level", "Programme", "Faculty", "Department"]:
-    details = input(f"Enter student's {badge}: ").strip()
-    while len(details) == 0:
-      print(f"Student {badge} cannot be empty!")
-      details = input(f"Enter student's {badge}: ").strip()
-    student_details.append(details)
-  student_name = student_details[0].title()
-  email = student_details[1]
-  level = student_details[2]
-  programme_of_study = student_details[3]
-  faculty = student_details[4].title()
-  department = student_details[5].title()
+  student_name = get_non_empty_input("Enter Student's Name: ").title()
+  email = get_non_empty_input("Enter Student's Email: ")
+  level = get_non_empty_input("Enter Student's Level: ")
+  programme_of_study = get_non_empty_input("Enter Student's Programme: ")
+  faculty = get_non_empty_input("Enter Student's Faculty: ").title()
+  department = get_non_empty_input("Enter Student's Department: ").title()
   return student_name, email, level, programme_of_study, faculty, department
 
 
@@ -80,18 +75,18 @@ def view_student_info(student_id):
 def view_registered_courses(student_id):
   """Displays a student's registered courses"""
   student_courses = course_registered.get(student_id)  # Returns a list
-  if student_id not in course_registered or not student_courses:
+  if not student_courses:
     print("This student has not registered any courses.")
     return
   number_of_courses = 0
   total_units = 0
-  for codes in student_courses:
-    view_courses = available_courses.get(codes)  # Returns a dictionary
+  for course_code in student_courses:
+    course_details = available_courses.get(course_code)  # Returns a dictionary
     number_of_courses += 1
-    total_units += view_courses["units"]
-    print(f"{codes}: ")
-    for items, details in view_courses.items():
-      print(f"{items}: {details}")
+    total_units += course_details["units"]
+    print(f"{course_code}: ")
+    print(f"Title: {course_details['title']}")
+    print(f"Unit: {course_details['units']}")
   print(f"\nTotal registered courses: {number_of_courses}")
   print(f"Total registered credit units: {total_units}")
 

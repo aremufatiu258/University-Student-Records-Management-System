@@ -46,7 +46,7 @@ def view_student_info(student_id):
   """Displays student information"""
   keep_viewing = True
   while keep_viewing:
-    print("""===== VIEW STUDENT INFORMATION =====
+    print("""\n===== VIEW STUDENT INFORMATION =====
         1. Student Name
         2. Email Address
         3. Level
@@ -103,32 +103,58 @@ def remove_registered_course(student_id):
   if student_id not in course_registered or not student_registered_courses:
     print("This student has not registered any courses.")
     return
-  course_selected = input("Enter course code to remove: ").strip().upper()
-  if course_selected not in student_registered_courses:
-    attempt -= 1
-    print("Registered Courses:")
-    for index, value in enumerate(student_registered_courses, start=1):
-      print(f"{index}. {value}")
-    print(f"{course_selected} is not registered by this student.\nPlease select from the registered courses.")
-    print(f"Attempt remaining: {attempt}")
+  while attempt > 0:
     course_selected = input("Enter course code to remove: ").strip().upper()
-    if attempt <= 0:
-      return
-  else:
-    print(f"You selected: {course_selected}")
-    delete_confirmation = input(f"Are you sure you want to remove {course_selected}? (y/n): ").strip().lower()
-    if delete_confirmation == "y":
-      course_registered[student_id].remove(course_selected)
-    elif delete_confirmation == "n":
-      return
+    if course_selected not in student_registered_courses:
+      attempt -= 1
+      if attempt > 0:
+        print("\nRegistered Courses:")
+        for index, value in enumerate(student_registered_courses, start=1):
+          print(f"{index}. {value}")
+        print(f"{course_selected} is not registered by this student.\nPlease select from the registered courses.")
+        print(f"\nAttempt remaining: {attempt}")
+      else:
+        print(f"{course_selected} is not registered by this student.\nPlease select from the registered courses.")
+        print("Maximum attempts reached. Returning to Course Management.")
+        return
     else:
-      print("Invalid response! Enter y or n.")
+      print(f"\nYou selected: {course_selected}")
+      while True:
+        # Ask whether to remove a course
+        delete_confirmation = input(
+            f"Are you sure you want to remove {course_selected}? (y/n): ").strip().lower()
+        if delete_confirmation == "y":
+          student_registered_courses.remove(course_selected)
+          print(f"\n{course_selected} has been removed successfully!")
+          if not student_registered_courses:
+            print("This student has no remaining registered courses!!")
+            return
+          else:
+            # Displaying the remaining courses
+            print("Remaining Registered Courses:")
+            for index, course in enumerate(student_registered_courses, start=1):
+              print(f"{index}. {course}")
+          # Ask whether to remove another course
+          remove_again = input(
+              "\nRemove another course? (y/n): ").strip().lower()
+          if remove_again == "y":
+            break
+          elif remove_again == "n":
+            return
+          else:
+            print("Invalid response! Returning to Course Management...")
+            return
+        elif delete_confirmation == "n":
+          return
+        else:
+          print("Invalid response! Enter y or n.")
+
 
 def update_student_info(student_id):
   """Updates student information"""
   keep_updating = True
   while keep_updating:
-    print("""!!Note you can only change the following information.
+    print("""\n!!Note you can only change the following information.
         ===== UPDATE STUDENT INFORMATION =====
         1. Student Name
         2. Email Address
@@ -178,7 +204,7 @@ def find_or_update_student_info(student_id):
   """Provides student management options"""
   ask = True
   while ask:
-    print("""
+    print("""\n
         ===== STUDENT MANAGEMENT =====
         1. View Student Information
         2. Update Student Information
@@ -235,7 +261,7 @@ def course_registration(student_id):
         while True:
           # Ask whether to register another course
           register_another = input(
-              "Register another course? (y/n): "
+              "\nRegister another course? (y/n): "
           ).strip().lower()
 
           if register_another == "y":
@@ -269,7 +295,7 @@ def find_student():
 def course_management():
   """Validates & Displays the course menu and handles choices"""
   open_management = False
-  print("""===== COURSE MANAGEMENT ACCESS =====
+  print("""\n===== COURSE MANAGEMENT ACCESS =====
   Before entering Course Management,
   Please provide the Student ID.""")
 
@@ -312,7 +338,7 @@ def course_management():
 def main_menu():  # Course Management
   """Displays the main menu and handles the user's choices."""
   while True:
-    print("""===== UNIVERSITY STUDENT RECORDS MANAGEMENT SYSTEM =====
+    print("""\n===== UNIVERSITY STUDENT RECORDS MANAGEMENT SYSTEM =====
         1. Register New Student
         2. Find / Manage Existing Student
         3. Course Management

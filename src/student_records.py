@@ -368,18 +368,3 @@ def main_menu():
 # def student_results()
 if __name__ == "__main__":
     main_menu()
-
-
-# print("Student found, enter which information to retreive.")
-
-# pprint(central_student_records)
-
-# IDs = []
-# student_name = "Aremu Fatiu"
-# department = "Physics"
-# faculty = "Science"
-# Programme_of_study = "B.Sc. Physics"
-# level = "100 Level"
-# email = "john@example.com"
-# input("Enter student's Full-Name: ")
-# 260571010-Aremu Fatiu Akorede-aremufatiu258@gmail.com-100-B.Sc.-Science-Physics
